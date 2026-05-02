@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>POLTEST - 지방선거 정책 매칭</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">P</span>
+          <div>
+            <strong>POLTEST</strong>
+            <span>모바일 정책 매칭</span>
+          </div>
+        </div>
+        <a class="source-link" href="#guardrails">원칙</a>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">2026.06.03 지방선거</p>
+          <h1>내 정책 기준으로 후보 정보를 비교합니다.</h1>
+          <p>
+            공개 공약, 경력, 의정 활동 데이터를 같은 기준으로 정리하고 설명 가능한 일치도를
+            보여주는 모바일 전용 civic-tech 서비스 시안입니다.
+          </p>
+          <div class="status-strip">
+            <div>
+              <span>상태</span>
+              <strong>데모 데이터</strong>
+            </div>
+            <div>
+              <span>추천 방식</span>
+              <strong>정책 일치도</strong>
+            </div>
+          </div>
+          <a class="button primary" href="#match">정책 성향 테스트</a>
+        </section>
+
+        <section id="match" class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Policy Match</p>
+            <h2>정책 우선순위</h2>
+            <p>
+              슬라이더를 움직이면 후보자 유형별 일치도가 즉시 바뀝니다. 결과는 지지 권유가 아니라
+              비교 참고용입니다.
+            </p>
+          </div>
+
+          <section class="result-panel compact" aria-live="polite">
+            <div>
+              <p class="eyebrow">Best Match</p>
+              <h3 id="best-match-title">설문을 조정해 보세요</h3>
+              <p id="best-match-desc">
+                기본값을 기준으로 가장 가까운 정책 유형을 계산하고 있습니다.
+              </p>
+            </div>
+            <div id="match-results" class="match-list"></div>
+          </section>
+
+          <form id="quiz" class="quiz" aria-label="정책 성향 설문"></form>
+        </section>
+
+        <section id="leaders" class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Metro Leaders</p>
+            <h2>광역단체장 정보</h2>
+            <p>
+              실명 후보자 데이터는 출처, 갱신일, 정정 경로가 확보된 뒤 반영하도록 설계했습니다.
+            </p>
+          </div>
+          <div id="leader-grid" class="card-grid"></div>
+        </section>
+
+        <section id="council" class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Council Watch</p>
+            <h2>시의원·구의원 탐색</h2>
+          </div>
+          <label class="search-box">
+            <span>지역 또는 분야 검색</span>
+            <input id="council-search" type="search" placeholder="교통, 주거, 서울" />
+          </label>
+          <div id="council-list" class="council-list"></div>
+        </section>
+
+        <section id="guardrails" class="section guardrails">
+          <div class="section-heading">
+            <p class="eyebrow">Neutrality</p>
+            <h2>운영 원칙</h2>
+            <p>
+              선거 정보 서비스는 특정 후보 지지·반대가 아니라 검증 가능한 사실과 동일한 기준의 비교
+              기능으로 운영되어야 합니다.
+            </p>
+          </div>
+          <div class="principles">
+            <article>
+              <strong>출처 우선</strong>
+              <p>선관위, 후보자 공식 자료, 지자체 공개자료, 의회 회의록처럼 확인 가능한 자료만 사용합니다.</p>
+            </article>
+            <article>
+              <strong>동일 기준</strong>
+              <p>모든 후보에게 같은 항목, 계산식, 정정 절차를 적용합니다.</p>
+            </article>
+            <article>
+              <strong>설명 가능한 추천</strong>
+              <p>정책 일치도와 근거 항목을 보여주고 투표 판단은 사용자에게 남깁니다.</p>
+            </article>
+            <article>
+              <strong>민감정보 배제</strong>
+              <p>불필요한 개인정보, 미확인 의혹, 비방성 표현은 데이터 모델에서 제외합니다.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="모바일 주요 메뉴">
+        <a href="#match"><span>매칭</span></a>
+        <a href="#leaders"><span>단체장</span></a>
+        <a href="#council"><span>의원</span></a>
+        <a href="#guardrails"><span>원칙</span></a>
+      </nav>
+
+      <footer>
+        <p>공식 선거 정보는 중앙선거관리위원회와 후보자 공식 공보를 확인하세요.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

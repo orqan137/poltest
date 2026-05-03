@@ -1,114 +1,252 @@
+const regions = [
+  {
+    id: "capital",
+    name: "수도권",
+    animal: "철새",
+    type: "commuter-bird",
+    x: 43,
+    y: 19,
+    summary: "출퇴근, 주거, 광역교통처럼 이동과 생활비가 맞물린 지역 의제가 큽니다.",
+    issues: ["광역 교통", "주거 공급", "생활 인프라"],
+    color: "#1d7a85",
+  },
+  {
+    id: "gangwon",
+    name: "강원",
+    animal: "산양",
+    type: "mountain-goat",
+    x: 61,
+    y: 16,
+    summary: "산림, 관광, 재난 안전, 의료 접근성처럼 넓은 생활권을 다루는 의제가 중요합니다.",
+    issues: ["산림·관광", "재난 안전", "의료 접근성"],
+    color: "#557a2f",
+  },
+  {
+    id: "chungcheong",
+    name: "충청",
+    animal: "두루미",
+    type: "crane",
+    x: 47,
+    y: 39,
+    summary: "행정, 산업, 교통축이 만나는 균형발전 의제가 강한 지역입니다.",
+    issues: ["균형발전", "행정 기능", "산업 연결"],
+    color: "#6f65bd",
+  },
+  {
+    id: "yeongnam",
+    name: "영남",
+    animal: "벌",
+    type: "bee",
+    x: 64,
+    y: 60,
+    summary: "제조, 항만, 에너지 전환, 청년 일자리처럼 산업 생태계 의제가 큽니다.",
+    issues: ["제조 전환", "항만·물류", "일자리"],
+    color: "#b87912",
+  },
+  {
+    id: "honam",
+    name: "호남",
+    animal: "수달",
+    type: "otter",
+    x: 38,
+    y: 62,
+    summary: "농어촌, 물관리, 문화·관광, 지역 의료와 돌봄 의제를 함께 봐야 합니다.",
+    issues: ["농어촌", "물관리", "돌봄·의료"],
+    color: "#2d7f62",
+  },
+  {
+    id: "jeju",
+    name: "제주",
+    animal: "말",
+    type: "horse",
+    x: 39,
+    y: 88,
+    summary: "관광 수용성, 환경 보전, 교통, 생활물가가 동시에 얽힌 섬 지역 의제가 있습니다.",
+    issues: ["환경 보전", "관광", "생활물가"],
+    color: "#c05b42",
+  },
+];
+
 const questions = [
-  {
-    id: "housing",
-    label: "주거 안정과 청년·신혼부부 주택 공급",
-    left: "낮음",
-    right: "높음",
-  },
-  {
-    id: "transport",
-    label: "대중교통 확충과 생활권 이동시간 단축",
-    left: "낮음",
-    right: "높음",
-  },
-  {
-    id: "welfare",
-    label: "돌봄, 보건, 복지 서비스 확대",
-    left: "낮음",
-    right: "높음",
-  },
-  {
-    id: "economy",
-    label: "지역 산업, 창업, 일자리 투자",
-    left: "낮음",
-    right: "높음",
-  },
-  {
-    id: "climate",
-    label: "기후 대응과 도시 안전 인프라",
-    left: "낮음",
-    right: "높음",
-  },
-  {
-    id: "governance",
-    label: "예산 투명성, 주민참여, 행정 공개",
-    left: "낮음",
-    right: "높음",
-  },
+  { id: "mobility", label: "매일의 이동시간을 줄이는 정책", left: "낮음", right: "높음" },
+  { id: "housing", label: "주거 안정과 생활비 부담 완화", left: "낮음", right: "높음" },
+  { id: "care", label: "돌봄, 의료, 복지 접근성", left: "낮음", right: "높음" },
+  { id: "industry", label: "지역 산업과 일자리 투자", left: "낮음", right: "높음" },
+  { id: "climate", label: "기후 대응과 도시 안전", left: "낮음", right: "높음" },
+  { id: "transparency", label: "예산 공개와 주민참여", left: "낮음", right: "높음" },
 ];
 
 const profiles = [
   {
-    name: "생활인프라 균형형",
-    description: "교통, 주거, 안전처럼 매일 체감되는 도시 서비스를 고르게 중시하는 유형입니다.",
-    vector: { housing: 82, transport: 86, welfare: 68, economy: 58, climate: 72, governance: 74 },
+    name: "철새형 이동 생활파",
+    animal: "철새",
+    type: "commuter-bird",
+    description: "교통, 주거, 생활권 연결을 가장 크게 보는 유형입니다.",
+    vector: { mobility: 95, housing: 82, care: 55, industry: 50, climate: 58, transparency: 62 },
   },
   {
-    name: "성장·일자리 집중형",
-    description: "지역 산업 경쟁력, 투자 유치, 창업 생태계와 고용 확대를 우선 비교하는 유형입니다.",
-    vector: { housing: 48, transport: 64, welfare: 42, economy: 92, climate: 52, governance: 62 },
+    name: "산양형 안전 기반파",
+    animal: "산양",
+    type: "mountain-goat",
+    description: "재난 안전, 의료 접근성, 기후 적응처럼 지역 기반을 중시하는 유형입니다.",
+    vector: { mobility: 55, housing: 50, care: 78, industry: 48, climate: 92, transparency: 70 },
   },
   {
-    name: "복지·돌봄 강화형",
-    description: "보건, 돌봄, 취약계층 지원과 공공서비스 접근성을 중요하게 보는 유형입니다.",
-    vector: { housing: 70, transport: 54, welfare: 94, economy: 46, climate: 66, governance: 78 },
+    name: "두루미형 균형 발전파",
+    animal: "두루미",
+    type: "crane",
+    description: "지역 간 균형, 행정 투명성, 산업 연결을 함께 보는 유형입니다.",
+    vector: { mobility: 68, housing: 55, care: 58, industry: 78, climate: 62, transparency: 90 },
   },
   {
-    name: "투명행정·참여형",
-    description: "예산 공개, 이해충돌 방지, 주민참여 제도와 데이터 공개를 핵심 기준으로 삼는 유형입니다.",
-    vector: { housing: 58, transport: 58, welfare: 62, economy: 55, climate: 70, governance: 95 },
-  },
-];
-
-const leaderCards = [
-  {
-    region: "수도권 광역단체장",
-    status: "예시 데이터",
-    promises: ["주거 공급·재정비", "광역 교통망", "돌봄 공공성"],
-    career: ["행정·의정 경력", "공공기관 운영 경험", "검증 가능한 재산·병역·납세 자료"],
+    name: "벌형 일자리 집중파",
+    animal: "벌",
+    type: "bee",
+    description: "산업 투자, 창업, 고용 확대를 우선 비교하는 유형입니다.",
+    vector: { mobility: 58, housing: 45, care: 42, industry: 96, climate: 54, transparency: 60 },
   },
   {
-    region: "영남권 광역단체장",
-    status: "예시 데이터",
-    promises: ["첨단산업 클러스터", "지방대학 연계", "기후 재난 대응"],
-    career: ["지역 경제 정책 경력", "국회·지방정부 경험", "공식 공보 기반 이력"],
-  },
-  {
-    region: "호남·충청·강원·제주 광역단체장",
-    status: "예시 데이터",
-    promises: ["균형발전", "관광·농어촌 전략", "생활 의료 접근성"],
-    career: ["지자체 사업 추진 이력", "주요 공약 이행률", "공개 토론·질의 응답"],
+    name: "수달형 생활 돌봄파",
+    animal: "수달",
+    type: "otter",
+    description: "돌봄, 의료, 생활환경처럼 가까운 공공서비스를 중시하는 유형입니다.",
+    vector: { mobility: 52, housing: 72, care: 96, industry: 45, climate: 68, transparency: 76 },
   },
 ];
 
-const councilItems = [
+const dataSlots = [
   {
-    district: "서울 기초의회",
-    field: "교통·보행",
-    summary: "횡단보도, 마을버스, 주차장, 어린이보호구역 같은 생활 밀착 의제를 비교합니다.",
-    score: "검증 전",
+    title: "광역단체장 후보 카드",
+    caption: "공약, 공식 이력, 재산·병역·납세 공개자료, 토론회 답변",
+    status: "출처 연결 전",
   },
   {
-    district: "부산 광역의회",
-    field: "도시안전",
-    summary: "침수, 노후 기반시설, 항만·산업단지 안전 관련 조례와 회의록을 추적합니다.",
-    score: "검증 전",
+    title: "광역·기초의원 카드",
+    caption: "회의록 발언, 조례 발의, 표결, 예산 심사 내역",
+    status: "데이터 모델",
   },
   {
-    district: "경기 기초의회",
-    field: "주거·교육",
-    summary: "신도시 교통, 학교 신설, 청년 주거 정책 질의와 예산 심사 내역을 정리합니다.",
-    score: "검증 전",
-  },
-  {
-    district: "대구·광주 광역의회",
-    field: "산업·문화",
-    summary: "지역 산업 전환, 문화예산, 전통시장 지원 관련 발언과 표결 기록을 확인합니다.",
-    score: "검증 전",
+    title: "정정 요청 기록",
+    caption: "후보자 측 정정 요청, 반영 여부, 반영 시점 공개",
+    status: "운영 원칙",
   },
 ];
 
 const userVector = Object.fromEntries(questions.map((question) => [question.id, 50]));
+let selectedRegionId = regions[0].id;
+
+function animalSvg(type, label = "") {
+  const title = label ? `<title>${label}</title>` : "";
+  const common = `viewBox="0 0 96 96" role="img" aria-label="${label}"`;
+  const svgs = {
+    "commuter-bird": `
+      <svg ${common}>${title}
+        <path class="animal-fill" d="M16 54c16-21 40-27 64-22-15 5-23 15-26 30-12-8-25-10-38-8Z"/>
+        <path class="animal-accent" d="M58 34c9-9 18-12 27-10-5 5-10 10-15 17"/>
+        <circle class="animal-ink" cx="57" cy="43" r="3"/>
+        <path class="animal-line" d="M29 57c8 8 20 12 36 12M42 36c-10-7-19-9-27-8 8 6 15 12 21 19"/>
+      </svg>`,
+    "mountain-goat": `
+      <svg ${common}>${title}
+        <path class="animal-fill" d="M24 58c0-18 13-31 30-31 13 0 24 9 24 23 0 18-13 29-31 29-14 0-23-8-23-21Z"/>
+        <path class="animal-accent" d="M30 33c-5-14 4-24 16-22-7 7-9 14-6 23M62 31c2-15 14-20 24-13-10 3-15 9-17 19"/>
+        <circle class="animal-ink" cx="56" cy="48" r="3"/>
+        <path class="animal-line" d="M37 57c6 7 15 10 27 8M43 73l-6 13M63 71l5 13"/>
+      </svg>`,
+    crane: `
+      <svg ${common}>${title}
+        <path class="animal-fill" d="M24 66c8-23 24-36 48-39-10 12-14 26-12 43-13 5-25 4-36-4Z"/>
+        <path class="animal-accent" d="M61 30c10-8 18-10 25-6-8 4-15 8-21 14"/>
+        <circle class="animal-ink" cx="62" cy="39" r="3"/>
+        <path class="animal-line" d="M42 71v18M57 70l9 17M31 58c9 4 19 5 31 3"/>
+      </svg>`,
+    bee: `
+      <svg ${common}>${title}
+        <ellipse class="animal-fill" cx="50" cy="57" rx="27" ry="21"/>
+        <path class="animal-accent" d="M35 39c-13-13-2-27 13-17 2 9-3 14-13 17ZM58 35c4-17 22-17 27-3-7 8-16 9-27 3Z"/>
+        <path class="animal-line" d="M39 40v36M53 37v42M67 43v27"/>
+        <circle class="animal-ink" cx="30" cy="55" r="3"/>
+      </svg>`,
+    otter: `
+      <svg ${common}>${title}
+        <path class="animal-fill" d="M18 57c10-20 28-29 52-28 13 1 18 12 11 22-12 16-42 25-63 6Z"/>
+        <path class="animal-accent" d="M21 62c16 10 35 9 57-3-7 13-20 20-39 20-11 0-18-5-18-17Z"/>
+        <circle class="animal-ink" cx="59" cy="43" r="3"/>
+        <path class="animal-line" d="M65 52c5 0 10 2 15 6M50 55c-6 4-12 5-18 3"/>
+      </svg>`,
+    horse: `
+      <svg ${common}>${title}
+        <path class="animal-fill" d="M30 72c-2-22 5-39 22-51 14 5 23 16 26 33-5 13-16 21-32 25l-16-7Z"/>
+        <path class="animal-accent" d="M50 22c-10 7-15 17-16 31 8-5 14-12 18-22"/>
+        <circle class="animal-ink" cx="61" cy="45" r="3"/>
+        <path class="animal-line" d="M47 63c7 3 15 3 24-2M35 72l-7 13M58 76l3 11"/>
+      </svg>`,
+  };
+  return svgs[type] || svgs.otter;
+}
+
+function mapSvg() {
+  return `
+    <svg class="peninsula" viewBox="0 0 280 420" aria-hidden="true">
+      <path class="sea-path" d="M46 61C75 16 151 7 205 44c43 29 54 83 35 129-14 33-9 57 7 86 17 31 13 68-13 94-33 32-91 38-133 10-38-25-59-62-53-107 4-34-10-55-29-81C-7 139 11 94 46 61Z"/>
+      <path class="land-path" d="M68 61c29-31 86-38 124-12 34 23 43 65 27 102-14 31-10 57 6 83 17 28 11 62-12 83-28 26-75 31-111 8-31-20-47-51-42-88 4-31-8-48-27-75-22-31 3-76 35-101Z"/>
+      <path class="ridge-path" d="M143 47c-14 52-15 98 11 139 27 42 28 84-7 132"/>
+      <path class="ridge-path" d="M79 109c35 10 64 8 95-12"/>
+      <path class="island-path" d="M67 367c24-12 58-10 82 4-12 18-59 25-82-4Z"/>
+    </svg>
+  `;
+}
+
+function renderMap() {
+  const map = document.querySelector("#korea-map");
+  map.innerHTML = `
+    ${mapSvg()}
+    ${regions
+      .map(
+        (region) => `
+          <button
+            class="region-pin ${region.id === selectedRegionId ? "active" : ""}"
+            style="--x:${region.x}%; --y:${region.y}%; --region-color:${region.color}"
+            type="button"
+            data-region-id="${region.id}"
+            aria-label="${region.name} ${region.animal} 정책 의제 보기"
+          >
+            <span class="pin-animal">${animalSvg(region.type, `${region.name} ${region.animal}`)}</span>
+            <span>${region.name}</span>
+          </button>
+        `,
+      )
+      .join("")}
+  `;
+
+  map.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-region-id]");
+    if (!button) return;
+    selectedRegionId = button.dataset.regionId;
+    renderMap();
+    renderRegionSheet();
+  }, { once: true });
+}
+
+function renderRegionSheet() {
+  const region = regions.find((item) => item.id === selectedRegionId);
+  document.querySelector("#region-sheet").innerHTML = `
+    <div class="sheet-hero" style="--region-color:${region.color}">
+      <div class="animal-medal">${animalSvg(region.type, `${region.animal} 일러스트`)}</div>
+      <div>
+        <p class="eyebrow">${region.name} 정책 동물</p>
+        <h2>${region.animal}</h2>
+        <p>${region.summary}</p>
+      </div>
+    </div>
+    <div class="issue-row">
+      ${region.issues.map((issue) => `<span>${issue}</span>`).join("")}
+    </div>
+    <div class="safe-note">
+      후보자 이름 옆에는 동물 별칭을 붙이지 않고, 이 지역 의제와 후보 공약의 일치도만 표시합니다.
+    </div>
+  `;
+}
 
 function renderQuiz() {
   const quiz = document.querySelector("#quiz");
@@ -150,10 +288,18 @@ function renderMatches() {
   const ranked = profiles
     .map((profile) => ({ ...profile, score: calculateMatch(profile) }))
     .sort((a, b) => b.score - a.score);
-
   const [best] = ranked;
-  document.querySelector("#best-match-title").textContent = `${best.name} · ${best.score}%`;
-  document.querySelector("#best-match-desc").textContent = best.description;
+
+  document.querySelector("#animal-result").innerHTML = `
+    <div class="result-hero">
+      <div class="animal-medal">${animalSvg(best.type, `${best.animal} 성향`)}</div>
+      <div>
+        <p class="eyebrow">현재 성향</p>
+        <h3>${best.name}</h3>
+        <p>${best.description}</p>
+      </div>
+    </div>
+  `;
 
   document.querySelector("#match-results").innerHTML = ranked
     .map(
@@ -161,7 +307,7 @@ function renderMatches() {
         <article class="match-row">
           <div class="match-meta">
             <span>${profile.name}</span>
-            <span>${profile.score}%</span>
+            <strong>${profile.score}%</strong>
           </div>
           <div class="bar" aria-hidden="true"><span style="width: ${profile.score}%"></span></div>
         </article>
@@ -170,60 +316,22 @@ function renderMatches() {
     .join("");
 }
 
-function renderLeaders() {
-  document.querySelector("#leader-grid").innerHTML = leaderCards
+function renderDataSlots() {
+  document.querySelector("#data-slots").innerHTML = dataSlots
     .map(
-      (leader) => `
-        <article class="leader-card">
-          <div>
-            <p class="eyebrow">${leader.status}</p>
-            <h3>${leader.region}</h3>
-          </div>
-          <div class="tag-row">
-            ${leader.promises.map((promise) => `<span class="tag">${promise}</span>`).join("")}
-          </div>
-          <ul>
-            ${leader.career.map((item) => `<li>${item}</li>`).join("")}
-          </ul>
+      (slot) => `
+        <article class="data-card">
+          <span>${slot.status}</span>
+          <strong>${slot.title}</strong>
+          <p>${slot.caption}</p>
         </article>
       `,
     )
     .join("");
 }
 
-function renderCouncilList(keyword = "") {
-  const normalizedKeyword = keyword.trim().toLowerCase();
-  const filtered = councilItems.filter((item) =>
-    [item.district, item.field, item.summary].some((value) =>
-      value.toLowerCase().includes(normalizedKeyword),
-    ),
-  );
-
-  document.querySelector("#council-list").innerHTML =
-    filtered
-      .map(
-        (item) => `
-          <article class="council-item">
-            <div>
-              <strong>${item.district}</strong>
-              <p>${item.field}</p>
-            </div>
-            <p>${item.summary}</p>
-            <span class="score-pill">${item.score}</span>
-          </article>
-        `,
-      )
-      .join("") || `<article class="council-item"><p>검색 결과가 없습니다.</p></article>`;
-}
-
-function bindCouncilSearch() {
-  document.querySelector("#council-search").addEventListener("input", (event) => {
-    renderCouncilList(event.target.value);
-  });
-}
-
+renderMap();
+renderRegionSheet();
 renderQuiz();
 renderMatches();
-renderLeaders();
-renderCouncilList();
-bindCouncilSearch();
+renderDataSlots();

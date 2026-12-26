@@ -218,14 +218,14 @@ function renderMap() {
       )
       .join("")}
   `;
+}
 
-  map.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-region-id]");
-    if (!button) return;
-    selectedRegionId = button.dataset.regionId;
-    renderMap();
-    renderRegionSheet();
-  }, { once: true });
+function selectRegion(event) {
+  const button = event.target.closest("[data-region-id]");
+  if (!button) return;
+  selectedRegionId = button.dataset.regionId;
+  renderMap();
+  renderRegionSheet();
 }
 
 function renderRegionSheet() {
@@ -281,7 +281,7 @@ function calculateMatch(profile) {
       return sum + diff ** 2;
     }, 0),
   );
-  return Math.max(0, Math.round((1 - distance / maxDistance) * 100));
+  return Math.max(0, (1 - distance / maxDistance) * 100);
 }
 
 function renderMatches() {
@@ -302,17 +302,18 @@ function renderMatches() {
   `;
 
   document.querySelector("#match-results").innerHTML = ranked
-    .map(
-      (profile) => `
+    .map((profile) => {
+      const percentage = Math.round(profile.score);
+      return `
         <article class="match-row">
           <div class="match-meta">
             <span>${profile.name}</span>
-            <strong>${profile.score}%</strong>
+            <strong>${percentage}%</strong>
           </div>
-          <div class="bar" aria-hidden="true"><span style="width: ${profile.score}%"></span></div>
+          <div class="bar" aria-hidden="true"><span style="width: ${percentage}%"></span></div>
         </article>
-      `,
-    )
+      `;
+    })
     .join("");
 }
 
@@ -330,6 +331,7 @@ function renderDataSlots() {
     .join("");
 }
 
+document.querySelector("#korea-map").addEventListener("click", selectRegion);
 renderMap();
 renderRegionSheet();
 renderQuiz();
